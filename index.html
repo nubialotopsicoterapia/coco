@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La incomodidad que vale la pena</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #faf7f2;
+            --surface: #ffffff;
+            --text: #2c2c2c;
+            --text-soft: #6b6560;
+            --accent: #c97b5a;
+            --accent-light: #f0e4da;
+            --accent-2: #5a7c8a;
+            --accent-2-light: #dceaee;
+            --green: #6a8c6e;
+            --green-light: #dfeddf;
+            --warm-line: #e8ddd4;
+            --radius: 16px;
+            --shadow: 0 4px 24px rgba(0,0,0,0.07);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 24px 20px 40px;
+        }
+
+        .container {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-top: 8px;
+        }
+
+        .header-eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: var(--text-soft);
+            font-weight: 300;
+            max-width: 380px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Screens */
+        .screen { display: none; }
+        .screen.active {
+            display: block;
+            animation: emerge 0.35s ease-out both;
+        }
+
+        @keyframes emerge {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+            border: 1px solid var(--warm-line);
+        }
+
+        .card-label {
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .card-label.warm { color: var(--accent); }
+        .card-label.cool { color: var(--accent-2); }
+        .card-label.green { color: var(--green); }
+
+        .card h2 {
+            font-family: 'Lora', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.35;
+            margin-bottom: 14px;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: var(--text-soft);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .card p + p { margin-top: 10px; }
+
+        /* Question / Prompt */
+        .question {
+            font-family: 'Lora', serif;
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Option buttons */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .opt {
+            background: var(--surface);
+            border: 1.5px solid var(--warm-line);
+            border-radius: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            color: var(--text);
+            text-align: left;
+            transition: all 0.2s ease;
+            line-height: 1.5;
+        }
+
+        .opt:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            transform: translateX(4px);
+        }
+
+        .opt .opt-icon {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .opt .opt-text {
+            display: block;
+            font-weight: 500;
+        }
+
+        .opt .opt-sub {
+            display: block;
+            font-size: 13px;
+            color: var(--text-soft);
+            font-weight: 300;
+            margin-top: 2px;
+        }
+
+        /* Primary button */
+        .btn {
+            display: block;
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 24px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 8px;
+            transition: all 0.2s;
+            letter-spacing: 0.01em;
+        }
+
+        .btn:hover { background: #b86d4e; transform: translateY(-1px); }
+        .btn:active { transform: scale(0.98); }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-soft);
+            border: 1.5px solid var(--warm-line);
+        }
+        .btn-ghost:hover { background: var(--accent-light); border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
+
+        /* Highlight box */
+        .highlight {
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+
+        .highlight.warm {
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent);
+        }
+
+        .highlight.cool {
+            background: var(--accent-2-light);
+            border-left: 3px solid var(--accent-2);
+        }
+
+        .highlight.green {
+            background: var(--green-light);
+            border-left: 3px solid var(--green);
+        }
+
+        .highlight h4 {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 0.03em;
+        }
+        .highlight.warm h4 { color: var(--accent); }
+        .highlight.cool h4 { color: var(--accent-2); }
+        .highlight.green h4 { color: var(--green); }
+
+        .highlight p, .highlight li {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .highlight ul { padding-left: 16px; }
+        .highlight li { margin-bottom: 4px; }
+
+        /* Quote / phrase */
+        .phrase-box {
+            background: var(--text);
+            color: var(--bg);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin: 16px 0;
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Values chips */
+        .values-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .value-chip {
+            background: var(--accent-light);
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            border-radius: 100px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Two-column compare */
+        .compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .compare-col {
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .compare-col.left {
+            background: #fdf0e8;
+            border: 1.5px solid #e8c4ac;
+        }
+
+        .compare-col.right {
+            background: var(--green-light);
+            border: 1.5px solid #aacbad;
+        }
+
+        .compare-col .col-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .compare-col.left .col-label { color: #b06030; }
+        .compare-col.right .col-label { color: var(--green); }
+
+        .compare-col p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        /* Input textarea */
+        .field-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-soft);
+            margin-bottom: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        textarea {
+            width: 100%;
+            background: var(--bg);
+            border: 1.5px solid var(--warm-line);
+            border-radius: 10px;
+            padding: 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            resize: none;
+            line-height: 1.6;
+            transition: border-color 0.2s;
+            min-height: 80px;
+        }
+
+        textarea:focus { outline: none; border-color: var(--accent); }
+        textarea::placeholder { color: #bbb; }
+
+        /* Log entries */
+        .log-entry {
+            background: var(--surface);
+            border: 1.5px solid var(--warm-line);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 10px;
+        }
+
+        .log-entry .log-date {
+            font-size: 11px;
+            color: var(--text-soft);
+            margin-bottom: 6px;
+            font-weight: 300;
+        }
+
+        .log-entry .log-type {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 2px 10px;
+            border-radius: 100px;
+            margin-bottom: 8px;
+        }
+
+        .log-entry .log-type.short { background: #fde8dc; color: #b05a30; }
+        .log-entry .log-type.long  { background: var(--green-light); color: #4a7a4e; }
+
+        .log-entry .log-text { font-size: 14px; color: var(--text); line-height: 1.55; }
+
+        /* Separator */
+        .sep { border: none; border-top: 1px solid var(--warm-line); margin: 20px 0; }
+
+        /* Breadcrumb/progress */
+        .progress-bar {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .progress-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--warm-line);
+            transition: background 0.3s;
+        }
+
+        .progress-dot.active { background: var(--accent); }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 28px 20px;
+            color: var(--text-soft);
+        }
+
+        .empty-state .empty-icon { font-size: 36px; margin-bottom: 12px; }
+        .empty-state p { font-size: 14px; line-height: 1.6; }
+
+        /* Step items */
+        .step-list { list-style: none; padding: 0; }
+        .step-list li {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--warm-line);
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+        .step-list li:last-child { border-bottom: none; }
+        .step-num {
+            flex-shrink: 0;
+            width: 24px; height: 24px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Floating back */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-soft);
+            cursor: pointer;
+            margin-bottom: 20px;
+            padding: 6px 0;
+            background: none;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--accent); }
+
+        .nav-row {
+            display: flex;
+            gap: 10px;
+        }
+        .nav-row .btn { flex: 1; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <div class="header-eyebrow">Para Coco · Tu herramienta de esta semana</div>
+        <h1>La incomodidad que vale la pena</h1>
+        <p>Porque no toda incomodidad es igual — y tú puedes aprender a distinguirlas.</p>
+    </div>
+
+    <!-- ============ SCREEN 1: Home ============ -->
+    <div class="screen active" id="s1">
+        <div class="question">¿Qué quieres hacer ahora?</div>
+        <div class="options">
+            <button class="opt" onclick="go(2)">
+                <span class="opt-icon">🌿</span>
+                <span class="opt-text">Entender la diferencia entre las dos incomodidades</span>
+                <span class="opt-sub">Para cuando quieres comprender el concepto</span>
+            </button>
+            <button class="opt" onclick="go(5)">
+                <span class="opt-icon">⚡</span>
+                <span class="opt-text">Estoy sintiendo incomodidad ahora mismo</span>
+                <span class="opt-sub">Ayúdame a entender qué tipo es</span>
+            </button>
+            <button class="opt" onclick="go(9)">
+                <span class="opt-icon">📝</span>
+                <span class="opt-text">Registrar un momento de esta semana</span>
+                <span class="opt-sub">Anotar cuando elegí bien — o cuando me costó elegir</span>
+            </button>
+            <button class="opt" onclick="go(12)">
+                <span class="opt-icon">🌟</span>
+                <span class="opt-text">Ver mis momentos de esta semana</span>
+                <span class="opt-sub">Lo que he registrado hasta ahora</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============ SCREEN 2: Concepto ============ -->
+    <div class="screen" id="s2">
+        <button class="back-link" onclick="go(1)">← Inicio</button>
+
+        <div class="card">
+            <div class="card-label warm">El concepto clave</div>
+            <h2>No toda incomodidad te hace daño</h2>
+            <p>Hay una diferencia importante entre la incomodidad que te aleja de quien quieres ser y la que te acerca a ello.</p>
+            <p>Ambas duelen. Pero una te lleva hacia algo. La otra te mantiene donde estás.</p>
+        </div>
+
+        <div class="compare">
+            <div class="compare-col left">
+                <div class="col-label">Corto plazo</div>
+                <p>Alivio inmediato. Pero después... suele quedarse el malestar de fondo.</p>
+                <p style="margin-top: 8px; font-size: 12px; color: #9a6040;">Ej: evitar algo que da miedo, quedarme en el bucle, no decir lo que necesito.</p>
+            </div>
+            <div class="compare-col right">
+                <div class="col-label">Largo plazo</div>
+                <p>Difícil en el momento. Pero después... viene algo que se parece más a ti.</p>
+                <p style="margin-top: 8px; font-size: 12px; color: #4a7a4e;">Ej: salir aunque cueste, pedir lo que necesito, hacer algo que importa.</p>
+            </div>
+        </div>
+
+        <div class="phrase-box">
+            "Si ya voy a estar incómoda de todas formas,<br>¿cuál de las dos me lleva a algún lugar?"
+        </div>
+
+        <button class="btn" onclick="go(3)">¿Cómo lo reconozco en mí? →</button>
+    </div>
+
+    <!-- ============ SCREEN 3: Valores ============ -->
+    <div class="screen" id="s3">
+        <button class="back-link" onclick="go(2)">← Atrás</button>
+
+        <div class="card">
+            <div class="card-label cool">Tu brújula personal</div>
+            <h2>Lo que para ti significa estar bien</h2>
+            <p>Esto que definiste es importante. Son tus valores — lo que de verdad importa para ti.</p>
+        </div>
+
+        <div class="values-grid">
+            <span class="value-chip">Sin dolor físico</span>
+            <span class="value-chip">Sentirme querida</span>
+            <span class="value-chip">Sentirme respetada</span>
+            <span class="value-chip">Ocupar espacios</span>
+            <span class="value-chip">Menos dolor emocional</span>
+            <span class="value-chip">Los gatos</span>
+            <span class="value-chip">Dar amor</span>
+            <span class="value-chip">Ayudar al prójimo</span>
+            <span class="value-chip">Importar</span>
+            <span class="value-chip">Contribuir</span>
+        </div>
+
+        <div class="highlight warm">
+            <h4>La pregunta que conecta incomodidad con valores</h4>
+            <p>Cuando sientas incomodidad, puedes preguntarte:<br><br>
+            <em>"¿Esta incomodidad me acerca a alguna de estas cosas que importan para mí, o me aleja de ellas?"</em></p>
+        </div>
+
+        <div class="highlight green">
+            <h4>Un ejemplo tuyo</h4>
+            <p>El viernes saliste con tu amiga aunque quizás costó. Eso fue incomodidad de largo plazo: no estabas tan metida en el bucle, estabas presente. <strong>Eso ya lo hiciste.</strong></p>
+        </div>
+
+        <div class="nav-row">
+            <button class="btn btn-ghost" onclick="go(1)">Inicio</button>
+            <button class="btn" onclick="go(4)">Ver cómo usarlo →</button>
+        </div>
+    </div>
+
+    <!-- ============ SCREEN 4: Cómo usarlo ============ -->
+    <div class="screen" id="s4">
+        <button class="back-link" onclick="go(3)">← Atrás</button>
+
+        <div class="card">
+            <div class="card-label warm">Esta semana</div>
+            <h2>Tres cosas que puedes practicar</h2>
+        </div>
+
+        <ul class="step-list" style="background: white; border-radius: var(--radius); padding: 8px 20px; box-shadow: var(--shadow); border: 1px solid var(--warm-line);">
+            <li>
+                <div class="step-num">1</div>
+                <div><strong>Nombrar.</strong> Cuando sientas incomodidad, pausar un segundo y preguntarte: ¿esto es de corto o de largo plazo?</div>
+            </li>
+            <li>
+                <div class="step-num">2</div>
+                <div><strong>Registrar.</strong> Anotar en esta app los momentos en que elegiste la incomodidad de largo plazo — aunque fuera pequeña.</div>
+            </li>
+            <li>
+                <div class="step-num">3</div>
+                <div><strong>Notar qué pasó después.</strong> ¿Cómo te sentiste? ¿Se parecía a algo que está en tu lista de estar bien?</div>
+            </li>
+        </ul>
+
+        <div class="highlight cool">
+            <h4>No se trata de hacerlo perfecto</h4>
+            <p>Se trata de empezar a notar. Incluso cuando eliges la incomodidad de corto plazo, registrarlo es útil. Eso también es información.</p>
+        </div>
+
+        <button class="btn" onclick="go(1)">Volver al inicio</button>
+    </div>
+
+    <!-- ============ SCREEN 5: Ahora mismo ============ -->
+    <div class="screen" id="s5">
+        <button class="back-link" onclick="go(1)">← Inicio</button>
+
+        <div class="card">
+            <div class="card-label warm">Pausa primero</div>
+            <h2>Tómate un momento</h2>
+            <p>Antes de identificar qué tipo de incomodidad es, ayuda respirar.</p>
+            <p style="margin-top: 12px; font-style: italic; color: var(--accent);">Inhala 4 segundos... sostén 4... exhala lentamente...</p>
+        </div>
+
+        <div class="question" style="margin-top: 24px;">¿Qué describes mejor lo que sientes?</div>
+
+        <div class="options">
+            <button class="opt" onclick="go(6)">
+                <span class="opt-icon">🌀</span>
+                <span class="opt-text">Estoy en el bucle de pensamientos</span>
+                <span class="opt-sub">Mi cabeza no para, me fusioné con lo que pienso</span>
+            </button>
+            <button class="opt" onclick="go(7)">
+                <span class="opt-icon">🧱</span>
+                <span class="opt-text">Hay algo que quiero hacer pero no lo estoy haciendo</span>
+                <span class="opt-sub">Siento que me freno, que evito, que me quedo corta</span>
+            </button>
+            <button class="opt" onclick="go(8)">
+                <span class="opt-icon">😶</span>
+                <span class="opt-text">Solo sé que me siento mal y no sé muy bien qué es</span>
+                <span class="opt-sub">El malestar está, pero no lo tengo identificado</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============ SCREEN 6: Bucle de pensamientos ============ -->
+    <div class="screen" id="s6">
+        <button class="back-link" onclick="go(5)">← Atrás</button>
+
+        <div class="highlight warm">
+            <h4>Lo que está pasando</h4>
+            <p>Tus pensamientos te están "atrapando" — te fusionaste con ellos. Eso en ACT se llama fusión cognitiva. No es un fallo tuyo. Es lo que hacen los pensamientos cuando hay mucho dolor.</p>
+        </div>
+
+        <div class="phrase-box">
+            "Estoy teniendo el pensamiento de que..."
+        </div>
+
+        <div class="card">
+            <div class="card-label cool">Para este momento</div>
+            <h2>Una pequeña separación</h2>
+            <p>Prueba a notar que estás pensando, en lugar de ser el pensamiento. En lugar de "soy un desastre", prueba: <em>"Estoy teniendo el pensamiento de que soy un desastre."</em></p>
+            <p style="margin-top: 10px;">No hace falta creerlo diferente. Solo ponerle un poquito de distancia.</p>
+        </div>
+
+        <div class="highlight green">
+            <h4>¿Y la incomodidad?</h4>
+            <p>Quedarte en el bucle es <strong>incomodidad de corto plazo</strong> — da la sensación de que procesar ayuda, pero suele amplificar el malestar.</p>
+            <p style="margin-top: 8px;">Redirigir la atención (como hiciste el viernes con tu amiga) es <strong>incomodidad de largo plazo</strong>. Cuesta salir, pero luego hay algo distinto.</p>
+        </div>
+
+        <div class="nav-row">
+            <button class="btn btn-ghost" onclick="go(9)">Registrar este momento</button>
+            <button class="btn" onclick="go(1)">Inicio</button>
+        </div>
+    </div>
+
+    <!-- ============ SCREEN 7: Me freno / evito ============ -->
+    <div class="screen" id="s7">
+        <button class="back-link" onclick="go(5)">← Atrás</button>
+
+        <div class="card">
+            <div class="card-label warm">Lo que describes</div>
+            <h2>Hay algo que importa aquí</h2>
+            <p>Cuando nos frenamos ante algo, casi siempre es porque ese algo importa. La incomodidad de evitar y la incomodidad de hacer son distintas — pero las dos duelen.</p>
+        </div>
+
+        <div class="highlight cool">
+            <h4>Pregúntate</h4>
+            <ul>
+                <li>¿Qué es lo que quiero hacer pero no estoy haciendo?</li>
+                <li>¿Qué me frena? ¿Miedo, dolor, incertidumbre?</li>
+                <li>¿Esto tiene que ver con alguno de mis valores?</li>
+            </ul>
+        </div>
+
+        <div class="compare">
+            <div class="compare-col left">
+                <div class="col-label">Si no lo hago</div>
+                <p>Alivio ahora. Pero quizás después, la sensación de que "me falté a mi misma".</p>
+            </div>
+            <div class="compare-col right">
+                <div class="col-label">Si doy un paso</div>
+                <p>Incomoda en el momento. Pero después, algo que se parece a respetarme.</p>
+            </div>
+        </div>
+
+        <div class="phrase-box">
+            "¿Puede esta incomodidad ser la señal de que algo que me importa está justo ahí?"
+        </div>
+
+        <div class="nav-row">
+            <button class="btn btn-ghost" onclick="go(9)">Registrar este momento</button>
+            <button class="btn" onclick="go(1)">Inicio</button>
+        </div>
+    </div>
+
+    <!-- ============ SCREEN 8: No sé qué es ============ -->
+    <div class="screen" id="s8">
+        <button class="back-link" onclick="go(5)">← Atrás</button>
+
+        <div class="card">
+            <div class="card-label warm">Eso también está bien</div>
+            <h2>No siempre el malestar viene con etiqueta</h2>
+            <p>A veces el cuerpo siente antes de que la mente entienda. No hace falta saber exactamente qué es para poder estar con ello.</p>
+        </div>
+
+        <div class="highlight warm">
+            <h4>Una pregunta suave</h4>
+            <p>Sin presión. Solo curiosidad:<br><br>
+            <em>¿Hay algo hoy — por pequeño que sea — que se parezca a estar bien? Los gatos, un momento de calma, algo que hayas hecho por ti...</em></p>
+        </div>
+
+        <div class="highlight cool">
+            <h4>Recuerda</h4>
+            <p>Reconocer cuándo te sientes bien es una habilidad. Y como toda habilidad, se entrena. No has dejado de sentirte bien — quizás es que aún no tienes el radar bien calibrado para notarlo.</p>
+        </div>
+
+        <div class="nav-row">
+            <button class="btn btn-ghost" onclick="go(9)">Registrar este momento</button>
+            <button class="btn" onclick="go(1)">Inicio</button>
+        </div>
+    </div>
+
+    <!-- ============ SCREEN 9: Registrar ============ -->
+    <div class="screen" id="s9">
+        <button class="back-link" onclick="go(1)">← Inicio</button>
+
+        <div class="card">
+            <div class="card-label warm">Registrar un momento</div>
+            <h2>¿Qué tipo de incomodidad fue?</h2>
+        </div>
+
+        <div class="options" style="margin-bottom: 20px;">
+            <button class="opt" id="btn-short" onclick="selectType('short')">
+                <span class="opt-icon">⏱️</span>
+                <span class="opt-text">Incomodidad de corto plazo</span>
+                <span class="opt-sub">Busqué alivio rápido, evité algo, me quedé en el bucle</span>
+            </button>
+            <button class="opt" id="btn-long" onclick="selectType('long')">
+                <span class="opt-icon">🌱</span>
+                <span class="opt-text">Incomodidad de largo plazo</span>
+                <span class="opt-sub">Elegí algo difícil pero que importa, hice algo que vale la pena</span>
+            </button>
+        </div>
+
+        <div class="field-label">¿Qué pasó? (en tus propias palabras)</div>
+        <textarea id="log-what" placeholder="Ej: Salí con mi amiga aunque no tenía ganas. Ej: Me quedé en casa dando vueltas." rows="3"></textarea>
+
+        <div class="field-label" style="margin-top: 14px;">¿Cómo te sentiste después? (opcional)</div>
+        <textarea id="log-after" placeholder="Ej: Un poco más ligera. Ej: Seguía igual pero lo reconocí." rows="2"></textarea>
+
+        <button class="btn" onclick="saveLog()" style="margin-top: 16px;">Guardar momento</button>
+    </div>
+
+    <!-- ============ SCREEN 10: Guardado ============ -->
+    <div class="screen" id="s10">
+        <button class="back-link" onclick="go(1)">← Inicio</button>
+        <div class="card" style="text-align: center; padding: 36px 28px;">
+            <div style="font-size: 44px; margin-bottom: 16px;">🌿</div>
+            <h2 style="margin-bottom: 12px;">Guardado</h2>
+            <p>Registrar ya es un acto de atención hacia ti. Eso cuenta.</p>
+        </div>
+        <div class="nav-row">
+            <button class="btn btn-ghost" onclick="go(9)">Otro momento</button>
+            <button class="btn" onclick="go(12)">Ver registros</button>
+        </div>
+    </div>
+
+    <!-- ============ SCREEN 11: (unused, bridge) ============ -->
+    <div class="screen" id="s11"></div>
+
+    <!-- ============ SCREEN 12: Ver registros ============ -->
+    <div class="screen" id="s12">
+        <button class="back-link" onclick="go(1)">← Inicio</button>
+
+        <div class="card">
+            <div class="card-label green">Tu semana</div>
+            <h2>Momentos registrados</h2>
+            <p>Lo que has ido notando y eligiendo.</p>
+        </div>
+
+        <div id="log-list"></div>
+
+        <button class="btn" onclick="go(9)" style="margin-top: 8px;">+ Añadir momento</button>
+        <button class="btn btn-ghost" onclick="go(1)">Volver al inicio</button>
+    </div>
+
+</div>
+
+<script>
+    // State
+    let currentScreen = 1;
+    let selectedType = null;
+
+    // In-memory log
+    let logs = JSON.parse(localStorage.getItem('incomodidad-logs') || '[]');
+
+    function go(n) {
+        document.getElementById('s' + currentScreen).classList.remove('active');
+        document.getElementById('s' + n).classList.add('active');
+        currentScreen = n;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (n === 12) renderLogs();
+        if (n === 9) resetForm();
+    }
+
+    function selectType(type) {
+        selectedType = type;
+        document.getElementById('btn-short').style.borderColor = type === 'short' ? 'var(--accent)' : 'var(--warm-line)';
+        document.getElementById('btn-short').style.background = type === 'short' ? 'var(--accent-light)' : 'var(--surface)';
+        document.getElementById('btn-long').style.borderColor = type === 'long' ? 'var(--green)' : 'var(--warm-line)';
+        document.getElementById('btn-long').style.background = type === 'long' ? 'var(--green-light)' : 'var(--surface)';
+    }
+
+    function resetForm() {
+        selectedType = null;
+        document.getElementById('log-what').value = '';
+        document.getElementById('log-after').value = '';
+        document.getElementById('btn-short').style.borderColor = 'var(--warm-line)';
+        document.getElementById('btn-short').style.background = 'var(--surface)';
+        document.getElementById('btn-long').style.borderColor = 'var(--warm-line)';
+        document.getElementById('btn-long').style.background = 'var(--surface)';
+    }
+
+    function saveLog() {
+        const what = document.getElementById('log-what').value.trim();
+        if (!what) { alert('Cuéntame qué pasó 🌿'); return; }
+        if (!selectedType) { alert('¿Qué tipo de incomodidad fue?'); return; }
+
+        const after = document.getElementById('log-after').value.trim();
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+        const timeStr = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+
+        logs.unshift({ type: selectedType, what, after, date: dateStr, time: timeStr });
+        
+        try {
+            localStorage.setItem('incomodidad-logs', JSON.stringify(logs));
+        } catch(e) {}
+
+        go(10);
+    }
+
+    function renderLogs() {
+        const container = document.getElementById('log-list');
+        if (!logs.length) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">📖</div>
+                    <p>Aún no has registrado ningún momento.<br>Cuando notes una incomodidad — de cualquier tipo — puedes anotarla aquí.</p>
+                </div>`;
+            return;
+        }
+
+        container.innerHTML = logs.map(l => `
+            <div class="log-entry">
+                <div class="log-date">${l.date} · ${l.time}</div>
+                <span class="log-type ${l.type}">${l.type === 'short' ? 'Corto plazo' : 'Largo plazo ✨'}</span>
+                <div class="log-text">${l.what}</div>
+                ${l.after ? `<div class="log-text" style="margin-top: 8px; font-style: italic; color: var(--text-soft);">Después: ${l.after}</div>` : ''}
+            </div>
+        `).join('');
+    }
+</script>
+</body>
+</html>
